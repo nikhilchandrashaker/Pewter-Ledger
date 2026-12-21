@@ -1,18 +1,19 @@
 # The Ledger: 2026 Tampa Bay Buccaneers
 
-A four-issue data-journalism magazine by **Nikhil Chandrashaker** covering Preseason Week 1 through Regular Season Week 13 (bye in Week 10). Independent fan analysis; not affiliated with the Buccaneers or the NFL.
+A five-issue data-journalism magazine by **Nikhil Chandrashaker** covering Preseason Week 1 through Regular Season Week 15 (bye in Week 10). Independent fan analysis; not affiliated with the Buccaneers or the NFL.
 
-Data is current through **Dec. 11, 2026**. Week 14 (at Baltimore) had not been played and is not covered.
+Data is current through **Dec. 20, 2026** (Issues 1-4 as of Dec. 11).
 
 ## Files
 
 | File | Contents |
 |---|---|
-| `Ledger_Complete_2026_Buccaneers.pdf` | All four issues, 49 pages, with bookmarks per issue |
+| `Ledger_Complete_2026_Buccaneers.pdf` | All five issues, 60 pages, with bookmarks per issue |
 | `Ledger_Issue1.pdf` | Preseason Weeks 1-3 + Week 1 (at CIN) |
 | `Ledger_Issue2.pdf` | Weeks 2-5 (CLE, MIN, GB, at DAL) |
 | `Ledger_Issue3.pdf` | Weeks 6-9 (PIT, at CAR, ATL, at CHI) |
 | `Ledger_Issue4.pdf` | Bye-week ledger + Weeks 11-13 (at DET, CAR, LAC) |
+| `Ledger_Issue5.pdf` | Weeks 14-15 (at BAL, NO) |
 | `source/` | Python scripts that generate everything (see "Rebuilding") |
 
 ## What each week covers
@@ -41,6 +42,9 @@ Each issue also has a Data Desk: rolling EPA, rush vs. pass efficiency, turnover
 
 ## Known limitations
 
+- Week 15 EPA is from the nflverse play-by-play model, not PFR, and is provisional. Swap in PFR's expected points once posted.
+- Issue 5 was built with its own script (`issue5.py`, data included at the top), separate from the Issue 1-4 scripts.
+
 - Practice-participation labels appear only for weeks where the club's published reports were retrieved; other weeks show game-status designations only.
 - Man-games lost is built from designations, not snap data. Questionable players who sat but weren't documented are not counted.
 - Baker Mayfield missed three games (Weeks 4-6) as **Out** with a thumb injury; he was never placed on IR.
@@ -59,5 +63,6 @@ pip install reportlab matplotlib pillow pypdf
 cd source
 python issue1.py        # writes Ledger_Issue1.pdf
 python issues234.py     # writes Issues 2-4
+python issue5.py        # writes out/Ledger_Issue5.pdf
 ```
 Scripts write to `/mnt/user-data/outputs/` and `charts/`; change paths at the top of `issue1.py` / `issues234.py` if running elsewhere. Game data lives in `data.py`; week-by-week text lives in `content*.py`.
